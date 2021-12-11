@@ -1,24 +1,27 @@
 @startuml
-
 start
 
+:ノード初期化;
+:パラメータ取得;
+:メイン関数呼び出し;
+' 
+while(1)
+    :ros_radiocontrol_arduinoから信号を subscribe;
 
-:ros_radiocontrol_arduinoから信号を subscribe;
- 
-switch (signal_6?)
-case (0) 
-:左右スティック前後でロボットを操作;
-'
-case(3)
-:左スティック前後左右でロボットを操作;
-'
-case(6)
-:特になし;
-'
-endswitch
-
-:publish;
+    switch (signal_6?)
+    case (0) 
+    :左右スティック前後でロボットを操作;
+    '
+    case(3)
+    :左スティック前後左右でロボットを操作;
+    '
+    case(6)
+    :特になし;
+    '
+    endswitch
+    '
+    :publish;
+endwhile
 
 end
-
 @enduml
